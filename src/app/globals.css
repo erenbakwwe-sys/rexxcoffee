@@ -1,0 +1,567 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-gold: #06B6D4;
+  --color-gold-dark: #0891B2;
+  --color-gold-light: #22D3EE;
+  --color-gold-lighter: #ECFEFF;
+  --color-coffee-950: #000000;
+  --color-coffee-900: #09090B;
+  --color-coffee-800: #18181B;
+  --color-coffee-700: #27272A;
+  --color-coffee-600: #3F3F46;
+  --color-coffee-500: #71717A;
+  --color-coffee-400: #A1A1AA;
+  --color-coffee-300: #D4D4D8;
+  --color-coffee-200: #E4E4E7;
+  --color-coffee-100: #F4F4F5;
+  --color-coffee-50: #FAFAFA;
+  --color-cream: #FFFFFF;
+  --color-ivory: #FAFAFA;
+  --color-border-light: #E4E4E7;
+  --color-border-gold: #06B6D4;
+
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-shake: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+  --animate-stamp-pop: stamp-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  --animate-pulse-gold: pulse-gold 2s ease-in-out infinite;
+  --animate-spin-slow: spin 3s linear infinite;
+  --animate-bounce-gentle: bounce-gentle 2s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.5s ease-out forwards;
+  --animate-slide-up: slide-up 0.5s ease-out forwards;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  @keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+  }
+
+  @keyframes stamp-pop {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes pulse-gold {
+    0%, 100% { box-shadow: 0 0 5px rgba(6, 182, 212, 0.3); }
+    50% { box-shadow: 0 0 25px rgba(6, 182, 212, 0.6), 0 0 50px rgba(6, 182, 212, 0.2); }
+  }
+
+  @keyframes bounce-gentle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes glow {
+    from { box-shadow: 0 0 10px rgba(6, 182, 212, 0.3), 0 0 20px rgba(6, 182, 212, 0.1); }
+    to { box-shadow: 0 0 20px rgba(6, 182, 212, 0.6), 0 0 40px rgba(6, 182, 212, 0.3); }
+  }
+
+  @keyframes confetti-fall {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  @keyframes bokeh-float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(30px, -30px) scale(1.1); }
+    50% { transform: translate(-20px, 20px) scale(0.9); }
+    75% { transform: translate(10px, -10px) scale(1.05); }
+  }
+
+  @keyframes gold-sweep {
+    0% { left: -100%; }
+    100% { left: 200%; }
+  }
+
+  @keyframes countdown-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  @keyframes perforated-dash {
+    to { stroke-dashoffset: -20; }
+  }
+}
+
+/* ========================================
+   GLASSMORPHISM UTILITIES
+   ======================================== */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-dark {
+  background: rgba(9, 9, 11, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(6, 182, 212, 0.15);
+}
+
+.glass-premium {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(6, 182, 212, 0.15);
+  box-shadow: 0 8px 32px rgba(6, 182, 212, 0.08);
+}
+
+.glass-premium-gold {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  box-shadow: 0 8px 32px rgba(6, 182, 212, 0.15), 0 0 0 1px rgba(6, 182, 212, 0.05);
+}
+
+/* ========================================
+   GRADIENT BACKGROUNDS
+   ======================================== */
+.bg-coffee-gradient {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F4F4F5 50%, #FAFAFA 100%);
+}
+
+.bg-coffee-radial {
+  background: radial-gradient(ellipse at top, #F4F4F5 0%, #FAFAFA 50%, #FFFFFF 100%);
+}
+
+.bg-gold-shimmer {
+  background: linear-gradient(90deg, #0891B2, #06B6D4, #22D3EE, #06B6D4, #0891B2);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #0891B2 0%, #06B6D4 50%, #22D3EE 100%);
+}
+
+.bg-admin-gradient {
+  background: linear-gradient(135deg, #000000 0%, #09090B 50%, #18181B 100%);
+}
+
+/* ========================================
+   TEXT GRADIENTS
+   ======================================== */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #0891B2, #06B6D4, #22D3EE);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========================================
+   BUTTON SHIMMER EFFECT
+   ======================================== */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s;
+}
+
+.btn-shimmer:hover::after {
+  left: 200%;
+  transition: left 0.7s;
+}
+
+/* ========================================
+   BOKEH BACKGROUND
+   ======================================== */
+.bokeh-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bokeh-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.12;
+  animation: bokeh-float 15s ease-in-out infinite;
+}
+
+.bokeh-circle:nth-child(1) {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, #06B6D4, transparent);
+  top: -50px;
+  right: -50px;
+  animation-delay: 0s;
+}
+
+.bokeh-circle:nth-child(2) {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #0891B2, transparent);
+  bottom: -100px;
+  left: -100px;
+  animation-delay: -5s;
+}
+
+.bokeh-circle:nth-child(3) {
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, #22D3EE, transparent);
+  top: 40%;
+  left: 60%;
+  animation-delay: -10s;
+}
+
+.bokeh-circle:nth-child(4) {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, #71717A, transparent);
+  top: 20%;
+  left: 20%;
+  animation-delay: -7s;
+  opacity: 0.08;
+}
+
+/* ========================================
+   CONFETTI ANIMATION (CSS-only)
+   ======================================== */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  animation: confetti-fall linear forwards;
+}
+
+/* Generate 30 confetti pieces via nth-child */
+.confetti-piece:nth-child(odd) { background: #06B6D4; }
+.confetti-piece:nth-child(even) { background: #0891B2; }
+.confetti-piece:nth-child(3n) { background: #22D3EE; }
+.confetti-piece:nth-child(5n) { background: #18181B; border-radius: 50%; }
+.confetti-piece:nth-child(7n) { border-radius: 2px; }
+
+/* ========================================
+   STAMP STYLES
+   ======================================== */
+.stamp-active {
+  background: linear-gradient(135deg, var(--color-gold-dark), var(--color-gold), var(--color-gold-light));
+  box-shadow: 0 2px 10px rgba(6, 182, 212, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.stamp-inactive {
+  background: rgba(6, 182, 212, 0.05);
+  border: 2px dashed rgba(6, 182, 212, 0.25);
+}
+
+.stamp-next {
+  border: 2px dashed rgba(6, 182, 212, 0.5);
+  animation: pulse-gold 2s ease-in-out infinite;
+}
+
+/* ========================================
+   PERFORATED EDGE (tear-off effect)
+   ======================================== */
+.perforated-edge {
+  position: relative;
+}
+
+.perforated-edge::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-gold) 0px,
+    var(--color-gold) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+/* ========================================
+   PIN INPUT DOTS
+   ======================================== */
+.pin-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(6, 182, 212, 0.3);
+  transition: all 0.3s ease;
+}
+
+.pin-dot.filled {
+  background: linear-gradient(135deg, var(--color-gold-dark), var(--color-gold), var(--color-gold-light));
+  border-color: var(--color-gold);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+}
+
+/* ========================================
+   STAGGER CHILDREN ANIMATION
+   ======================================== */
+.stagger-children > * {
+  opacity: 0;
+  animation: slide-up 0.4s ease-out forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 50ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 100ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 150ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 200ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 250ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 300ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 350ms; }
+.stagger-children > *:nth-child(9) { animation-delay: 400ms; }
+.stagger-children > *:nth-child(10) { animation-delay: 450ms; }
+
+/* ========================================
+   CUSTOM SCROLLBAR
+   ======================================== */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--color-gold);
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-dark);
+}
+
+/* ========================================
+   REWARD CODE DISPLAY
+   ======================================== */
+.reward-code {
+  font-family: 'Courier New', monospace;
+  font-size: 2.5rem;
+  letter-spacing: 0.5em;
+  font-weight: bold;
+  background: linear-gradient(135deg, var(--color-gold-dark), var(--color-gold), var(--color-gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+}
+
+/* ========================================
+   ADMIN SIDEBAR
+   ======================================== */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  color: #a1a1aa;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.sidebar-link:hover {
+  color: var(--color-gold);
+  background: rgba(6, 182, 212, 0.1);
+}
+
+.sidebar-link.active {
+  color: var(--color-gold);
+  background: rgba(6, 182, 212, 0.15);
+  border-left: 3px solid var(--color-gold-dark);
+}
+
+/* ========================================
+   STAT CARD
+   ======================================== */
+.stat-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(6, 182, 212, 0.12);
+  border-radius: 16px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(6, 182, 212, 0.12);
+  border-color: rgba(6, 182, 212, 0.25);
+}
+
+/* ========================================
+   TABLE STYLES
+   ======================================== */
+.admin-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.admin-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #27272a;
+  border-bottom: 2px solid #e4e4e7;
+  background: rgba(250, 250, 250, 0.8);
+}
+
+.admin-table td {
+  padding: 12px 16px;
+  font-size: 0.875rem;
+  color: #09090b;
+  border-bottom: 1px solid #e4e4e7;
+}
+
+.admin-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.admin-table tbody tr:hover {
+  background: rgba(6, 182, 212, 0.04);
+}
+
+/* ========================================
+   CAMPAIGN WIZARD
+   ======================================== */
+.wizard-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.wizard-step.completed {
+  background: linear-gradient(135deg, var(--color-gold-dark), var(--color-gold));
+  color: white;
+}
+
+.wizard-step.current {
+  background: rgba(6, 182, 212, 0.15);
+  color: var(--color-gold-dark);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+.wizard-step.upcoming {
+  background: rgba(6, 182, 212, 0.05);
+  color: #71717a;
+}
+
+/* ========================================
+   GLOBAL RESETS & BASE
+   ======================================== */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: #ffffff;
+  color: #09090b;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+input, textarea, select {
+  font-family: inherit;
+}
+
+/* Remove default focus outline, add custom */
+:focus-visible {
+  outline: 2px solid rgba(6, 182, 212, 0.5);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ========================================
+   RADIX UI OVERRIDES
+   ======================================== */
+[data-radix-popper-content-wrapper] {
+  z-index: 50 !important;
+}
+
+/* Toast animations */
+[data-state="open"][data-swipe-direction="right"] {
+  animation: slide-up 0.3s ease-out;
+}
+
+/* Switch styling */
+[role="switch"][data-state="checked"] {
+  background: linear-gradient(135deg, var(--color-gold-dark), var(--color-gold)) !important;
+}
+
+/* ========================================
+   LOADING SKELETON
+   ======================================== */
+@keyframes skeleton-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f4f4f5 25%, #e4e4e7 50%, #f4f4f5 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
